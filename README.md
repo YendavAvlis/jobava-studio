@@ -1,6 +1,17 @@
-# Jobava Studio 1.2
+# Jobava Studio 1.2.1
 
 A standalone React PWA for the supplied Jobava London Collection. It uses its own local storage and a service worker scoped to the installation directory. It does not connect to Chess Desk or to a chess account.
+
+## Changes in 1.2.1
+
+- Notes, bookmarks, reviews and imported games merge across tabs. If two tabs change the same note during an edit, look under Notes for the other version.
+- Restore checks the record before replacement. Use Restore previous copy in Studio settings to return to the state saved immediately before the last restore. If startup cannot read your record, download the original bytes on the recovery screen before restoring a known good backup.
+- My weaknesses lists updated exercises you previously attempted. Revisit them there. Earlier scores remain part of your history because earlier versions did not store which move you chose.
+- Defensive Lab uses the recommended lines in the annotations. The eight tied Position Trainer questions accept either leader. The continuation and Replay game follow your choice. Tactical trainer exercise 50 now shows the finish through checkmate.
+- Spaced review loads due cards when an idle session becomes ready. A practice retry keeps the reviewed count. Returning from a game replay keeps your current comparison. Reselecting the exercise later starts with the move hidden.
+- Opening explorer counts one first visit per game for each position. Routes retains later visits. Filters include excluded games in the appropriate variations. My weaknesses retains the branch you played and uses game details to distinguish identical move sequences.
+- The progress bar counts exercises. Replay labels unusual source scores separately and verifies immediate checkmates on the board. The analysis board pauses Auto reply on repetition. Claim the draw or select Continue analysis.
+- Offline ready checks the cached file list. When files are missing, reconnect and use Check offline files in settings. Local licence files open online and offline.
 
 ## Guess the move in 1.2
 
@@ -23,7 +34,7 @@ Try the 522 White-to-move exercises. A match measures whether you predicted the 
 
 ## Upgrading
 
-Export a backup in Studio settings first. Replace the built files at the same address. Open the app online and reload after the worker has updated. Existing device progress and board choices are preserved in the same browser profile and origin. To switch device or address, restore the JSON backup. A new installation defaults to Midnight. Existing installations retain their chosen board, with an independent theme. This release continues to include all 700 records.
+Export a backup in Studio settings first. Close older tabs and installed copies so that an older version cannot overwrite newer progress. Replace the built files at the same address. Open the app online and reload once the service worker has updated. In Studio settings check that About this edition shows 1.2.1 and wait for Offline ready. Existing device progress and board choices are preserved in the same browser profile and origin. To switch device or address, restore the JSON backup. A new installation defaults to Midnight. Existing installations retain their chosen board, with an independent theme. This release continues to include all 700 records.
 
 ## First session
 
@@ -42,13 +53,13 @@ The explorer uses the first 16 full moves from 522 records reaching the same pos
 
 ## Running and installing
 
-The ready-built package can be served as static files over HTTPS at a site root or subfolder. Extract the files so index.html and sw.js are at the hosting root of this app. Opening index.html directly from disk will not work. To preview on a PC with Python installed, run `python -m http.server 8080` inside the built folder and open http://localhost:8080. For Android, open the HTTPS site in Chrome and use Install app or Add to Home screen. For iOS, use Safari’s Share menu. Wait for Offline ready before disconnecting. The first launch downloads roughly 14 MB before compression.
+The ready-built package can be served as static files over HTTPS at a site root or subfolder. Extract the files so index.html and sw.js are at the hosting root of this app. Opening index.html directly from disk will not work. To preview on a PC with Python installed, run `python -m http.server 8080` inside the built folder and open http://localhost:8080. For Android, open the HTTPS site in Chrome and use Install app or Add to Home screen. For iOS, use Safari’s Share menu. Wait for Offline ready before disconnecting. The first launch downloads roughly 15 MB before compression.
 
 Both ZIPs include the supplied game archive and annotations. Use private hosting for personal study. A public deployment makes these records publicly downloadable. Keep private exports outside the published directory.
 
 ## React source package
 
-Use Node 22.12+ or 24. Run `npm ci`, then `npm run dev` for development. Run `npm run build` to generate dist, including the offline worker. Use `npm run preview` to test that production build. Run `npx playwright install chromium` then `npm test` after building. Set CHROME_BIN to use an installed Chromium executable. The browser checks use a local /jobava/ subdirectory and simulate disconnection. The prepared archive is already included. To regenerate from the original collection only, install Python chess 2.1.0, put just the original PGN in upload/, and run parse.py followed by prepare.py from the project root. The exclusions and exercise IDs refer to this specific file order.
+Use Node 22.12+ or 24. Run `npm ci`, then `npm run dev` for development. Run `npm run build` to generate dist, including the offline worker. Use `npm run preview` to test that production build. Run `npx playwright install chromium` then `npm test` after building. Set CHROME_BIN to use an installed Chromium executable. The browser checks use a local /jobava/ subdirectory with disposable profiles. They simulate disconnection, missing cache entries, clock changes, a second tab, damaged data and recovery. The data checks verify legal continuations, original branch counts and every answer set for the 156 Position Trainer cards. The prepared archive is already included. To regenerate from the original collection only, install Python chess 2.1.0, put just the original PGN in upload/, and run parse.py followed by prepare.py from the project root. The exclusions and exercise IDs refer to this specific file order.
 
 ## Credits
 
