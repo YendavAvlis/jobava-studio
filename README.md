@@ -1,6 +1,23 @@
-# Jobava Studio 1.2.1
+# Jobava Studio 1.3.0
 
 A standalone React PWA for the supplied Jobava London Collection. It uses its own local storage and a service worker scoped to the installation directory. It does not connect to Chess Desk or to a chess account.
+
+## Board animations in 1.3.0
+
+Open Studio settings → Board animations. On a phone, open the top menu first. Choose a style to preview game #164. Tap Preview to play it again. This short sequence uses the current board colours and never changes your last game, exercises or review scores.
+
+| Style | Movement | Capture |
+| --- | --- | --- |
+| Dash + Impact (default) | Quick dash with a short light trail | Ring and particle burst |
+| Glide | Smooth slide | Soft fade |
+| Dash | Quick dash with a short light trail | Expanding ring |
+| Impact | Afterimages and a short trail | Ring and particle burst |
+
+Speed controls how quickly pieces travel. Choose Slow, Normal or Fast. Intensity controls the strength of the effects. Choose Subtle, Balanced or Bold. Autoplay speed separately determines the interval between moves in replay.
+
+All boards use these settings. Knights lift as they move. Check pulses around the king and mate gives a stronger cue. An attempted alternative in Guess the move gets an amber ring. Try again returns the pieces. Dragging uses the landing effect without replaying the drag. Long jumps in a replay go directly to the selected position.
+
+Preferences save automatically in this browser and travel with your JSON backup. Board animations and the Animations switch in Appearance control the same option. Switching it off keeps the chosen style. Your device’s reduced motion preference takes priority. Existing backups without animation options use Dash + Impact at Normal speed and Balanced intensity, keeping the original on/off setting.
 
 ## Changes in 1.2.1
 
@@ -34,7 +51,7 @@ Try the 522 White-to-move exercises. A match measures whether you predicted the 
 
 ## Upgrading
 
-Export a backup in Studio settings first. Close older tabs and installed copies so that an older version cannot overwrite newer progress. Replace the built files at the same address. Open the app online and reload once the service worker has updated. In Studio settings check that About this edition shows 1.2.1 and wait for Offline ready. Existing device progress and board choices are preserved in the same browser profile and origin. To switch device or address, restore the JSON backup. A new installation defaults to Midnight. Existing installations retain their chosen board, with an independent theme. This release continues to include all 700 records.
+Export a backup in Studio settings first. Close older tabs and installed copies so that an older version cannot overwrite newer progress. Replace the built files at the same address. Open the app online and reload once the service worker has updated. In Studio settings check that About this edition shows 1.3.0 and wait for Offline ready. Existing device progress and board choices are preserved in the same browser profile and origin. To switch device or address, restore the JSON backup. A new installation defaults to Midnight. Existing installations retain their chosen board, with an independent theme. This release continues to include all 700 records.
 
 ## First session
 

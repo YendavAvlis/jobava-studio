@@ -1,5 +1,5 @@
 
-const prefix='jobava-'+self.registration.scope+'-',cache=prefix+'7bd2e81e1c84',files=["GPL.txt","app.webmanifest","archive.json","icon192.png","icon512.png","index.html","licenses.txt","stockfish-18-lite-single.js","stockfish-18-lite-single.wasm","assets/dm-sans-latin-wght-normal-B-1ZcOuy.woff2","assets/index-3useQT6R.js","assets/index-CkEkvMwq.css","assets/source-serif-4-latin-wght-normal-2XOtlnXt.woff2"]
+const prefix='jobava-'+self.registration.scope+'-',cache=prefix+'274ae088fd27',files=["GPL.txt","app.webmanifest","archive.json","icon192.png","icon512.png","index.html","licenses.txt","stockfish-18-lite-single.js","stockfish-18-lite-single.wasm","assets/dm-sans-latin-wght-normal-B-1ZcOuy.woff2","assets/index-BqLcBS9E.js","assets/index-DEki98wP.css","assets/source-serif-4-latin-wght-normal-2XOtlnXt.woff2"]
 self.oninstall=e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(files.map(x=>new Request(x,{cache:'reload'})))).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==cache).map(k=>caches.delete(k)))).then(()=>clients.claim()))
 const url=f=>new URL(f,self.registration.scope).href;
