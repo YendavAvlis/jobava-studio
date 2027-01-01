@@ -1,8 +1,19 @@
-# Jobava Studio 1.1
+# Jobava Studio 1.2
 
 A standalone React PWA for the supplied Jobava London Collection. It uses its own local storage and a service worker scoped to the installation directory. It does not connect to Chess Desk or to a chess account.
 
-## New in 1.1
+## Guess the move in 1.2
+
+Try the 522 White-to-move exercises. A match measures whether you predicted the game move. A different move can be equally good or better.
+
+- The amber branch marker shows your move. The answer stays hidden until you match it or choose Reveal move. Try again returns the pieces to the starting position. Hint gives a clue, then Show piece marks the starting square. An illegal move never counts as a guess.
+- The first attempt sets the review schedule. An unaided match increases the interval. A miss, a hint followed by a match, or a reveal schedules a review in ten minutes. Retries inside this exercise leave that result intact.
+- Stockfish 18 Lite analyses the resulting positions locally to depth 14. The displayed scores are from White’s perspective. The numerical difference is an estimate in pawn units. Scores within 0.35 are described as similar. A mate score or a drawn terminal position is shown separately. These are short searches, and deeper analysis can change the result.
+- Switch between Your move and Game move after revealing. The former plays an engine variation. The latter follows the source game. Tap an earlier attempt to compare it, then use Play, the arrow controls or left and right keyboard arrows to follow the continuation. On small screens the controls appear just under the board.
+- The first 13 exercises include custom teaching notes. Other exercises describe moves, including captures and checks, with short source notes or the reply. The engine comparison still works without a network after the offline files are cached.
+- A green check marks a match. A blue book marks a reveal. Use Appearance to disable animations. The system reduced-motion setting also applies.
+
+## Appearance and navigation
 
 - Use the palette icon to preview Midnight, Evergreen, Copper, Amethyst, Bordeaux, Paper, Nordic or Sea glass. Choose Match theme to coordinate board colours, or set a preferred board separately. Select Apply theme to save. Escape or Close discards the preview. Coordinates, move previews and animation can be turned off independently.
 - Press Ctrl+K or Command+K to switch tools. On phones, the bottom navigation offers five frequent destinations and the top menu opens the full list.
