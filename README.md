@@ -1,6 +1,18 @@
-# Jobava Studio 1.0
+# Jobava Studio 1.1
 
 A standalone React PWA for the supplied Jobava London Collection. It uses its own local storage and a service worker scoped to the installation directory. It does not connect to Chess Desk or to a chess account.
+
+## New in 1.1
+
+- Use the palette icon to preview Midnight, Evergreen, Copper, Amethyst, Bordeaux, Paper, Nordic or Sea glass. Choose Match theme to coordinate board colours, or set a preferred board separately. Select Apply theme to save. Escape or Close discards the preview. Coordinates, move previews and animation can be turned off independently.
+- Press Ctrl+K or Command+K to switch tools. On phones, the bottom navigation offers five frequent destinations and the top menu opens the full list.
+- Hover over a move or focus it with the keyboard to preview an arrow. Click a column heading to sort. The first six moves are shown initially. Expand to see the rest. Score is White’s percentage of points from the sample.
+- Use Model games, Bookmarks and My notes to revisit positions in Game academy. Search #2 for an exact game. Drag the replay slider to jump, or choose an autoplay speed. Set a default in Studio settings.
+- Follow your deck progress and practise a missed move with Try again. This practice retry keeps the original review time and attempt count.
+
+## Upgrading
+
+Export a backup in Studio settings first. Replace the built files at the same address. Open the app online and reload after the worker has updated. Existing device progress and board choices are preserved in the same browser profile and origin. To switch device or address, restore the JSON backup. A new installation defaults to Midnight. Existing installations retain their chosen board, with an independent theme. This release continues to include all 700 records.
 
 ## First session
 
